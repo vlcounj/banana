@@ -2,5 +2,6 @@
  * Public API Surface of banana-ds
  */
 
-export * from './lib/banana-ds.service';
-export * from './lib/banana-ds.component';
+export * from './lib/services/index.services'
+export * from './lib/components/index.components';
+export * from './lib/interfaces/index.interfaces';
