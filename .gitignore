@@ -8,6 +8,8 @@
 
 # Node
 /node_modules
+projects/banana-ds/node_modules
+projects/banana-ds-showcase/node_modules
 npm-debug.log
 yarn-error.log
 

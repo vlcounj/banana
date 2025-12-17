@@ -33,6 +33,16 @@
               "zone.js/testing"
             ]
           }
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "projects/banana-ds/**/*.ts",
+              "projects/banana-ds/**/*.html"
+            ],
+            "eslintConfig": "projects/banana-ds/.eslintrc.lib.json"
+          }
         }
       }
     },
@@ -50,6 +60,7 @@
         "build": {
           "builder": "@angular/build:application",
           "options": {
+            "preserveSymlinks": true,
             "browser": "projects/banana-ds-showcase/src/main.ts",
             "tsConfig": "projects/banana-ds-showcase/tsconfig.app.json",
             "inlineStyleLanguage": "scss",
@@ -87,13 +98,24 @@
             "development": {
               "optimization": false,
               "extractLicenses": false,
-              "sourceMap": true
+              "sourceMap": {
+                "scripts": true,
+                "styles": true,
+                "vendor": true
+              }
             }
           },
           "defaultConfiguration": "production"
         },
         "serve": {
           "builder": "@angular/build:dev-server",
+          "options": {
+            "prebundle": {
+              "exclude": [
+                "banana-ds"
+              ]
+            }
+          },
           "configurations": {
             "production": {
               "buildTarget": "banana-ds-showcase:build:production"
@@ -106,6 +128,16 @@
         },
         "test": {
           "builder": "@angular/build:unit-test"
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "projects/banana-ds-showcase/**/*.ts",
+              "projects/banana-ds-showcase/**/*.html"
+            ],
+            "eslintConfig": "projects/banana-ds-showcase/.eslintrc.app.json"
+          }
         }
       }
     }
