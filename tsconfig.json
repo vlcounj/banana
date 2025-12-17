@@ -28,5 +28,13 @@
     "strictInjectionParameters": true,
     "strictInputAccessModifiers": true,
     "strictTemplates": true
-  }
+  },
+  "references": [
+    {
+      "path": "./projects/banana-ds-showcase/tsconfig.app.json"
+    },
+    {
+      "path": "./projects/banana-ds-showcase/tsconfig.spec.json"
+    }
+  ]
 }

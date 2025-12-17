@@ -35,6 +35,79 @@
           }
         }
       }
+    },
+    "banana-ds-showcase": {
+      "projectType": "application",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss"
+        }
+      },
+      "root": "projects/banana-ds-showcase",
+      "sourceRoot": "projects/banana-ds-showcase/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "projects/banana-ds-showcase/src/main.ts",
+            "tsConfig": "projects/banana-ds-showcase/tsconfig.app.json",
+            "inlineStyleLanguage": "scss",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "projects/banana-ds-showcase/public"
+              }
+            ],
+            "styles": [
+              "projects/banana-ds-showcase/src/styles.scss"
+            ],
+            "server": "projects/banana-ds-showcase/src/main.server.ts",
+            "outputMode": "server",
+            "ssr": {
+              "entry": "projects/banana-ds-showcase/src/server.ts"
+            }
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "500kB",
+                  "maximumError": "1MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4kB",
+                  "maximumError": "8kB"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "configurations": {
+            "production": {
+              "buildTarget": "banana-ds-showcase:build:production"
+            },
+            "development": {
+              "buildTarget": "banana-ds-showcase:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test"
+        }
+      }
     }
   },
   "schematics": {
