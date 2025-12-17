@@ -1,5 +1,5 @@
-export interface DsConfig {
+export type DsConfig = {
   primaryColor: string;
   secondaryColor: string;
-  defaultTheme: 'dark' | 'light',
-}
+  defaultTheme: 'dark' | 'light';
+};
