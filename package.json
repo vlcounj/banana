@@ -8,7 +8,8 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "serve:ssr:banana-ds-showcase": "node dist/banana-ds-showcase/server/server.mjs",
-    "lint": "ng lint "
+    "lint:lib": "ng lint banana-ds",
+    "lint:app": "ng lint banana-ds-showcase"
   },
   "private": true,
   "dependencies": {
