@@ -4,12 +4,13 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "ng build",
+    "build:app": "ng build banana-ds-showcase",
+    "build:lib": "ng build banana-ds",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "serve:ssr:banana-ds-showcase": "node dist/banana-ds-showcase/server/server.mjs",
-    "lint:lib": "ng lint banana-ds",
-    "lint:app": "ng lint banana-ds-showcase"
+    "lint:app": "ng lint banana-ds-showcase",
+    "lint:lib": "ng lint banana-ds"
   },
   "private": true,
   "dependencies": {
@@ -22,6 +23,7 @@
     "@angular/platform-server": "21.0.3",
     "@angular/router": "21.0.3",
     "@angular/ssr": "21.0.3",
+    "banana-ds": "link:projects/banana-ds",
     "express": "5.1.0",
     "rxjs": "~7.8.0",
     "tslib": "2.3.0",
