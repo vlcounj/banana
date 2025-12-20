@@ -5,7 +5,7 @@
       "error",
       {
         "type": "attribute",
-        "prefix": "lib",
+        "prefix": "ds",
         "style": "camelCase"
       }
     ],
@@ -16,7 +16,7 @@
           "attribute",
           "element"
         ],
-        "prefix": "lib",
+        "prefix": "ds",
         "style": "kebab-case"
       }
     ]

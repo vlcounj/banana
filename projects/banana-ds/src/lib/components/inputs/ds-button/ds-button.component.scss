@@ -1,0 +1,10 @@
+@use '../../../assets/styles/variables';
+
+.tertiary {
+  box-shadow: #{variables.$box-shadow-none};
+
+  &:hover {
+    background-color: transparent;
+    box-shadow: #{variables.$box-shadow-none};
+  }
+}

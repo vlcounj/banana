@@ -1,1 +1,1 @@
-export * from './banana-ds/banana-ds.component';
+export * from './inputs/index.inputs';

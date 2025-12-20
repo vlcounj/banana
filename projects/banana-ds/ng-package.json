@@ -3,5 +3,12 @@
   "dest": "../../dist/banana-ds",
   "lib": {
     "entryFile": "src/public-api.ts"
-  }
+  },
+  "assets": [
+    {
+      "glob": "**/*.scss",
+      "input": "src/lib/assets/styles",
+      "output": "assets/styles"
+    }
+  ]
 }
