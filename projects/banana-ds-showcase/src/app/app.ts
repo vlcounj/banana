@@ -6,17 +6,49 @@ import {
   WritableSignal,
 } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { BananaDsService, DsButtonComponent } from 'banana-ds';
+import {
+  BananaDsService,
+  DsButtonComponent,
+  DsMenuButtonComponent,
+  MenuButtonItem,
+} from 'banana-ds';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, DsButtonComponent],
+  imports: [RouterOutlet, DsButtonComponent, DsMenuButtonComponent],
   templateUrl: './app.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class App {
   public btnVariant: WritableSignal<'primary' | 'secondary' | 'tertiary'> =
     signal('primary');
+  items: MenuButtonItem[] = [
+    {
+      label: 'item 1',
+      icon: 'menu',
+      onClick: () => this.switchConfigTheme(),
+    },
+    {
+      label: 'item 2',
+    },
+    {
+      label: 'item 3',
+    },
+    {
+      label: 'item 4',
+      children: [
+        {
+          label: 'item 4.1',
+          onClick: () => this.switchConfigTheme(),
+        },
+        {
+          label: 'item 4.2',
+          icon: 'home',
+        },
+      ],
+    },
+  ];
+
   protected readonly title = signal('banana-ds-showcase');
   private dsService = inject(BananaDsService);
 
@@ -24,16 +56,8 @@ export class App {
     this.dsService.switchTheme();
   }
 
-  switchVariant() {
-    switch (this.btnVariant()) {
-      case 'primary':
-        this.btnVariant.set('secondary');
-        break;
-      case 'secondary':
-        this.btnVariant.set('tertiary');
-        break;
-      case 'tertiary':
-        this.btnVariant.set('primary');
-    }
+  handleButtonClick() {
+    console.log('clicked');
+    this.switchConfigTheme();
   }
 }

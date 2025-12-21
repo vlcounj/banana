@@ -1,1 +1,9 @@
+$mat-menu-padding-bottom: 0;
+$mat-menu-padding-top: 0;
+
 $box-shadow-none: 0 0 0 0 transparent;
+
+:root {
+  --mat-menu-padding-bottom: #{$mat-menu-padding-bottom};
+  --mat-menu-padding-top: #{$mat-menu-padding-top};
+}

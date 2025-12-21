@@ -1,0 +1,42 @@
+<button (click)="!items().length ? noItemButtonClicked() : null" [matMenuTriggerFor]="menu" matButton>{{ label() }}
+</button>
+<mat-menu #menu="matMenu">
+  @for (item of items(); track $index; let index = $index) {
+    @if (item.children && item.children.length > 0) {
+      <button (click)="item.onClick?.()" [disabled]="item.disabled" [matMenuTriggerFor]="subMenu" mat-menu-item>
+        @if (item?.icon) {
+          <mat-icon [attr.aria-label]="item.label+'_icon'" [fontIcon]="item!.icon!"
+                    aria-hidden="false"></mat-icon>
+        }
+        {{ item.label }}
+      </button>
+
+      <mat-menu #subMenu="matMenu">
+        @for (subItem of item.children; track 'subMenu_' + ($index); let subIndex = $index) {
+          <button (click)="subItem.onClick?.()" [disabled]="subItem.disabled" mat-menu-item>
+            @if (subItem?.icon) {
+              <mat-icon [attr.aria-label]="subItem.label+'_icon'" [fontIcon]="subItem!.icon!"
+                        aria-hidden="false"></mat-icon>
+            }
+            {{ subItem.label }}
+          </button>
+          @if (subIndex < item.children.length - 1) {
+            <ds-divider></ds-divider>
+          }
+        }
+
+      </mat-menu>
+    } @else {
+      <button (click)="item.onClick?.()" [disabled]="item.disabled" mat-menu-item>
+        @if (item?.icon) {
+          <mat-icon [attr.aria-label]="item.label+'_icon'" [fontIcon]="item!.icon!"
+                    aria-hidden="false"></mat-icon>
+        }
+        {{ item.label }}
+      </button>
+    }
+    @if (index < items().length - 1) {
+      <ds-divider></ds-divider>
+    }
+  }
+</mat-menu>

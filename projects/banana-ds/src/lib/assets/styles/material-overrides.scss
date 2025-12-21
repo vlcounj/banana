@@ -1,0 +1,8 @@
+@use '@angular/material' as mat;
+// Mat-menu
+:root {
+  @include mat.menu-overrides((
+    divider-bottom-spacing: 0px,
+    divider-top-spacing: 0px,
+  ));
+}

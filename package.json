@@ -5,7 +5,7 @@
     "ng": "ng",
     "start": "ng serve",
     "build:app": "ng build banana-ds-showcase",
-    "build:lib": "ng build banana-ds",
+    "build:lib": "ng build banana-ds --watch",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "serve:ssr:banana-ds-showcase": "node dist/banana-ds-showcase/server/server.mjs",
