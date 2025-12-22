@@ -3,61 +3,44 @@ import {
   Component,
   inject,
   signal,
-  WritableSignal,
 } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import {
-  BananaDsService,
-  DsButtonComponent,
-  DsMenuButtonComponent,
-  MenuButtonItem,
-} from 'banana-ds';
+import { BananaDsService, DsButtonComponent } from 'banana-ds';
+import { LeftMenuComponent } from './core/components/left-menu/left-menu.component';
+import { HighlightLoader } from 'ngx-highlightjs';
+
+const themeAndroidStudio: string =
+  'assets/highlightjs/styles/androidstudio.css';
+const themeGithub: string = 'assets/highlightjs/styles/github.css';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, DsButtonComponent, DsMenuButtonComponent],
+  imports: [RouterOutlet, DsButtonComponent, LeftMenuComponent],
   templateUrl: './app.html',
+  styleUrls: ['./app.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class App {
-  public btnVariant: WritableSignal<'primary' | 'secondary' | 'tertiary'> =
-    signal('primary');
-  items: MenuButtonItem[] = [
-    {
-      label: 'item 1',
-      icon: 'menu',
-      onClick: () => this.switchConfigTheme(),
-    },
-    {
-      label: 'item 2',
-    },
-    {
-      label: 'item 3',
-    },
-    {
-      label: 'item 4',
-      children: [
-        {
-          label: 'item 4.1',
-          onClick: () => this.switchConfigTheme(),
-        },
-        {
-          label: 'item 4.2',
-          icon: 'home',
-        },
-      ],
-    },
-  ];
+  private dsService = inject(BananaDsService);
+  private hljsLoader = inject(HighlightLoader);
+
+  private currentTheme = this.dsService.getTheme();
 
   protected readonly title = signal('banana-ds-showcase');
-  private dsService = inject(BananaDsService);
+
+  constructor() {
+    this.setHighlightTheme();
+  }
 
   switchConfigTheme() {
     this.dsService.switchTheme();
+    this.setHighlightTheme();
   }
 
-  handleButtonClick() {
-    console.log('clicked');
-    this.switchConfigTheme();
+  setHighlightTheme() {
+    this.currentTheme = this.dsService.getTheme();
+    this.hljsLoader.setTheme(
+      this.currentTheme() === 'dark' ? themeAndroidStudio : themeGithub,
+    );
   }
 }

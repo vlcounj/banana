@@ -28,10 +28,7 @@
           "builder": "@angular/build:karma",
           "options": {
             "tsConfig": "projects/banana-ds/tsconfig.spec.json",
-            "polyfills": [
-              "zone.js",
-              "zone.js/testing"
-            ]
+            "polyfills": ["zone.js", "zone.js/testing"]
           }
         },
         "lint": {
@@ -68,11 +65,19 @@
               {
                 "glob": "**/*",
                 "input": "projects/banana-ds-showcase/public"
+              },
+              {
+                "glob": "androidstudio.css",
+                "input": "node_modules/highlight.js/styles/",
+                "output": "assets/highlightjs/styles/"
+              },
+              {
+                "glob": "github.css",
+                "input": "node_modules/highlight.js/styles/",
+                "output": "assets/highlightjs/styles/"
               }
             ],
-            "styles": [
-              "projects/banana-ds-showcase/src/styles.scss"
-            ],
+            "styles": ["projects/banana-ds-showcase/src/styles.scss"],
             "server": "projects/banana-ds-showcase/src/main.server.ts",
             "outputMode": "server",
             "ssr": {
@@ -111,9 +116,7 @@
           "builder": "@angular/build:dev-server",
           "options": {
             "prebundle": {
-              "exclude": [
-                "banana-ds"
-              ]
+              "exclude": ["banana-ds"]
             }
           },
           "configurations": {

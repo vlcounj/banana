@@ -1,0 +1,26 @@
+<h2>Button component</h2>
+<h3>Primary Button</h3>
+<div class="primary-button">
+  <ds-button
+    variant="primary"
+    label="Primary Button"
+    (click)="handlePrimaryButtonClick()"
+  ></ds-button>
+  <ds-code-highlight [code]="primaryButtonCode"></ds-code-highlight>
+</div>
+<div class="secondary-button">
+  <ds-button
+    variant="secondary"
+    label="Secondary Button"
+    (click)="handleSecondaryButtonClick()"
+  ></ds-button>
+  <ds-code-highlight [code]="secondaryButtonCode"></ds-code-highlight>
+</div>
+<div class="tertiary-button">
+  <ds-button
+    variant="tertiary"
+    label="Tertiary Button"
+    (click)="handleTertiaryButtonClick()"
+  ></ds-button>
+  <ds-code-highlight [code]="tertiaryButtonCode"></ds-code-highlight>
+</div>

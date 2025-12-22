@@ -10,7 +10,8 @@
     "test": "ng test",
     "serve:ssr:banana-ds-showcase": "node dist/banana-ds-showcase/server/server.mjs",
     "lint:app": "ng lint banana-ds-showcase",
-    "lint:lib": "ng lint banana-ds"
+    "lint:lib": "ng lint banana-ds",
+    "ri": "rm -rf node_modules && rm package-lock.json && npm install"
   },
   "private": true,
   "dependencies": {

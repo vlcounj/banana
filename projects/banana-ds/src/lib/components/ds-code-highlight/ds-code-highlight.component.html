@@ -1,0 +1,14 @@
+<div class="wrapper">
+  <pre>
+    @if (showCopyButton()) {
+      <div class="copy-icon-container">
+        <mat-icon fontIcon="file_copy" [cdkCopyToClipboard]="code()">content_copy</mat-icon>
+      </div>
+    }
+    @if (lineNumbers()) {
+      <code [highlightAuto]="code()" lineNumbers></code>
+    } @else {
+      <code [highlightAuto]="code()"></code>
+    }
+  </pre>
+</div>

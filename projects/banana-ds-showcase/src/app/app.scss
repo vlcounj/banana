@@ -1,0 +1,35 @@
+.container {
+  display: grid;
+  grid-template-areas:
+    "header header"
+    "menu content";
+  grid-template-columns: 1fr 3fr;
+  grid-template-rows: 1fr 10fr;
+  gap: 3px;
+  height: 100svh;
+  overflow: hidden;
+
+  div {
+    padding: 10px;
+
+    &.header {
+      grid-area: header;
+      text-align: center;
+    }
+
+    &.menu {
+      grid-area: menu;
+      border-right: 1px solid var(--mat-sys-border-color);
+    }
+
+    &.content {
+      grid-area: content;
+      overflow: auto;
+    }
+
+    &.footer {
+      grid-area: footer;
+      text-align: center;
+    }
+  }
+}

@@ -1,8 +1,12 @@
-<router-outlet></router-outlet>
-<ds-button (click)="switchConfigTheme()" [variant]="btnVariant()" label="switch theme"></ds-button>
-
-<br>
-<br>
-<br>
-<ds-menu-button [items]="items" label="menu button 1"></ds-menu-button>
-
+<div class="container">
+  <div class="header d-flex">
+    <h2>Banana design system showcase</h2>
+    <ds-button (click)="switchConfigTheme()" label="switch theme"> </ds-button>
+  </div>
+  <div class="menu">
+    <app-left-menu></app-left-menu>
+  </div>
+  <div class="content">
+    <router-outlet></router-outlet>
+  </div>
+</div>

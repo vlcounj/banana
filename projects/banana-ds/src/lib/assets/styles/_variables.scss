@@ -4,6 +4,17 @@ $mat-menu-padding-top: 0;
 $box-shadow-none: 0 0 0 0 transparent;
 
 :root {
+  --zero: 0;
+
+  // colors
+  --primary-color: var(--mat-sys-primary);
+  --secondary-color: var(--mat-sys-secondary);
+  --primary-inverted-color: var(--mat-sys-on-primary);
+  --secondary-inverted-color: var(--mat-sys-on-secondary);
+  --border-color: var(--mat-sys-border-color);
+
+
+  // material
   --mat-menu-padding-bottom: #{$mat-menu-padding-bottom};
   --mat-menu-padding-top: #{$mat-menu-padding-top};
 }

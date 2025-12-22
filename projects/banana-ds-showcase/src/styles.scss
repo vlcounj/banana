@@ -3,38 +3,18 @@
 // components according to the Material 3 design spec.
 // Learn more about theming and how to use it for your application's
 // custom components at https://material.angular.dev/guide/theming
-@use '@angular/material' as mat;
-@use 'banana-ds/assets/styles/material-theme/yellow-black-violet-color' as yellowBlack;
-@use 'banana-ds/assets/styles/material-overrides';
-@use 'banana-ds/assets/styles/missing-material-styles.scss';
+@use "@angular/material" as mat;
+@use "banana-ds/assets/styles/material-theme/yellow-black-violet-color" as
+  yellowBlack;
+@use "banana-ds/assets/styles/material-overrides";
+@use "banana-ds/assets/styles/missing-material-styles.scss";
+@use "banana-ds/assets/styles/variables" as variables;
 
 html {
   height: 100%;
   // default theme
-  @include mat.theme((
-    color: (
-      primary: yellowBlack.$primary-palette,
-      tertiary: yellowBlack.$tertiary-palette,
-      theme-type: dark,
-    ),
-    typography: Roboto,
-    density: 0,
-  ));
-
-  &[theme="light"] {
-    @include mat.theme((
-      color: (
-        primary: yellowBlack.$primary-palette,
-        tertiary: yellowBlack.$tertiary-palette,
-        theme-type: light,
-      ),
-      typography: Roboto,
-      density: 0,
-    ));
-  }
-
-  &[theme="dark"] {
-    @include mat.theme((
+  @include mat.theme(
+    (
       color: (
         primary: yellowBlack.$primary-palette,
         tertiary: yellowBlack.$tertiary-palette,
@@ -42,7 +22,35 @@ html {
       ),
       typography: Roboto,
       density: 0,
-    ));
+    )
+  );
+
+  &[theme="light"] {
+    @include mat.theme(
+      (
+        color: (
+          primary: yellowBlack.$primary-palette,
+          tertiary: yellowBlack.$tertiary-palette,
+          theme-type: light,
+        ),
+        typography: Roboto,
+        density: 0,
+      )
+    );
+  }
+
+  &[theme="dark"] {
+    @include mat.theme(
+      (
+        color: (
+          primary: yellowBlack.$primary-palette,
+          tertiary: yellowBlack.$tertiary-palette,
+          theme-type: dark,
+        ),
+        typography: Roboto,
+        density: 0,
+      )
+    );
   }
 }
 
@@ -60,3 +68,21 @@ body {
 }
 
 /* You can add global styles to this file, and also import other style files */
+// scrollbars
+
+* {
+  &::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  &::-webkit-scrollbar-track {
+    border-radius: 8px;
+    background-color: var(--primary-inverted-color);
+    border: 1px solid var(--primary-color);
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border-radius: 8px;
+    background-color: var(--primary-color);
+  }
+}
