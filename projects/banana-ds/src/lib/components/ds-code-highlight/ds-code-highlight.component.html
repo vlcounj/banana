@@ -1,8 +1,8 @@
 <div class="wrapper">
   <pre>
     @if (showCopyButton()) {
-      <div class="copy-icon-container">
-        <mat-icon fontIcon="file_copy" [cdkCopyToClipboard]="code()">content_copy</mat-icon>
+      <div class="copy-icon-container" >
+        <mat-icon fontIcon="file_copy" [cdkCopyToClipboard]="code()" matTooltip="Kopírovat"></mat-icon>
       </div>
     }
     @if (lineNumbers()) {

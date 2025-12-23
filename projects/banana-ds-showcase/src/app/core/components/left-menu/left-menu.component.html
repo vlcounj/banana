@@ -1,5 +1,14 @@
-<ul>
-  <li>
-    <a [routerLink]="'button'">Button</a>
-  </li>
-</ul>
+<div class="menu" cdkMenu>
+  @for (menuItem of menu.items; track $index) {
+    <button
+      class="menu-item"
+      [class.active]="selectedItem() === menuItem.routerLink"
+      [class.home]="menu.isFirstItemHome && $index === 0"
+      cdkMenuItem
+      (click)="selectItem(menuItem.routerLink)"
+      [routerLink]="menuItem.routerLink"
+    >
+      {{ menuItem.label }}
+    </button>
+  }
+</div>

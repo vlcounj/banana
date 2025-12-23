@@ -1,0 +1,41 @@
+.menu {
+  display: inline-flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background-color: var(--mat-sys-secondary);
+  border-top: 1px solid var(--primary-inverted-color);
+  border-collapse: separate;
+
+  .menu-item {
+    color: var(--primary-inverted-color);
+    background-color: transparent;
+    cursor: pointer;
+    border: none;
+    border-left: 3px solid transparent;
+
+    padding: 8px 12px;
+
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    transition:
+      background-color 0.1s ease-in-out,
+      color 0.1s ease-in-out,
+      border-color 500ms ease-in-out;
+
+    &:hover {
+      background-color: var(--primary-inverted-color) !important;
+      color: var(--primary-color);
+    }
+
+    &.active {
+      font-weight: 600;
+      border-left: 4px solid var(--primary-inverted-color);
+    }
+
+    &.home {
+      border-bottom: 1px solid var(--primary-inverted-color);
+    }
+  }
+}

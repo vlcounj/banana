@@ -1,7 +1,15 @@
 <div class="container">
   <div class="header d-flex">
-    <h2>Banana design system showcase</h2>
-    <ds-button (click)="switchConfigTheme()" label="switch theme"> </ds-button>
+    <div class="logo"></div>
+    <div class="head">
+      <h2>Banana design system showcase</h2>
+      <ds-button
+        (click)="switchConfigTheme()"
+        label="switch theme"
+        variant="tertiary"
+      >
+      </ds-button>
+    </div>
   </div>
   <div class="menu">
     <app-left-menu></app-left-menu>

@@ -3,9 +3,9 @@
   grid-template-areas:
     "header header"
     "menu content";
-  grid-template-columns: 1fr 3fr;
+  grid-template-columns: 1fr 8fr;
   grid-template-rows: 1fr 10fr;
-  gap: 3px;
+  gap: 0;
   height: 100svh;
   overflow: hidden;
 
@@ -15,16 +15,33 @@
     &.header {
       grid-area: header;
       text-align: center;
+      display: grid;
+      grid-template-areas: "logo head";
+      grid-template-columns: 1fr 8fr;
+      padding: 0;
+
+      .logo {
+        grid-area: logo;
+        background-color: var(--mat-sys-secondary);
+      }
+
+      .head {
+        grid-area: head;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
     }
 
     &.menu {
+      padding: 0;
       grid-area: menu;
-      border-right: 1px solid var(--mat-sys-border-color);
     }
 
     &.content {
       grid-area: content;
       overflow: auto;
+      padding: 0 30px;
     }
 
     &.footer {
